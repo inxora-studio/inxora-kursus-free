@@ -1,0 +1,16 @@
+:root {
+  --paper: #f9f8f1;
+  --wash: #e8eddf;
+  --ink: #151e20;
+  --blue: #223d9c;
+  --deep: #142857;
+  --accent: #a73b29;
+  --line: #b8beb2;
+  --muted: #485450;
+  --white: #fffef9;
+  --head: Bricolage, Arial, sans-serif;
+  --body: Arial, Helvetica, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+  --turn: 240ms;
+  --ease: cubic-bezier(0.18, 0.72, 0.17, 1);
+}

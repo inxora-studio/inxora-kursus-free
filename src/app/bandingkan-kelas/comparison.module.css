@@ -1,0 +1,104 @@
+.sheet {
+  width: min(92%, 65rem);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vw, 6rem) 0;
+  color: inherit;
+  min-height: 70vh;
+}
+.intro {
+  max-width: 48rem;
+  margin-bottom: 2rem;
+}
+.intro h1 {
+  margin: 0 0 0.7rem;
+  font: inherit;
+  font-family: inherit;
+  font-size: clamp(2.6rem, 7.7vw, 6rem);
+  font-weight: 700;
+  line-height: 0.99;
+  letter-spacing: -0.055em;
+}
+.intro p {
+  max-width: 48ch;
+  font-size: 1.08rem;
+  line-height: 1.55;
+}
+.selectors,
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.7rem, 2.5vw, 2rem);
+}
+.selectors {
+  padding: 1.2rem 0 1.6rem;
+}
+.selectors label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.selectors span {
+  display: block;
+  margin-bottom: 0.45rem;
+}
+.selectors select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  border-radius: 0.26rem;
+  font: inherit;
+}
+
+.results table {
+  width: 100%;
+  border-spacing: 0;
+  border-top: 2px solid currentColor;
+  text-align: left;
+  table-layout: fixed;
+}
+.results th,
+.results td {
+  padding: clamp(0.68rem, 2vw, 1.25rem) 0.35rem;
+  vertical-align: top;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.results th {
+  font-weight: 600;
+}
+.results th:first-child {
+  width: 32%;
+}
+.caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(100%);
+}
+.actions {
+  margin-top: 1.3rem;
+}
+.actions a {
+  width: fit-content;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  font-weight: 650;
+}
+@media (max-width: 34rem) {
+  .results table {
+    font-size: 0.88rem;
+  }
+  .selectors {
+    gap: 0.65rem;
+  }
+  .actions {
+    font-size: 0.9rem;
+  }
+}

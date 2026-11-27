@@ -1,0 +1,130 @@
+/* The marker sits in the sheet margin. Reading and controls stay in place. */
+[data-motion="register"],
+[data-motion="press-rule"] {
+  position: relative;
+}
+
+[data-motion="register"]::before,
+[data-motion="register"]::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+  top: 0.45rem;
+  right: 0.9rem;
+  width: 1.55rem;
+  height: 1.55rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+[data-motion="register"]::before {
+  color: var(--blue);
+  background: linear-gradient(currentColor, currentColor) center/100% 1px
+    no-repeat;
+}
+[data-motion="register"]::after {
+  color: var(--accent);
+  border-color: transparent;
+  background: linear-gradient(currentColor, currentColor) center/1px 100%
+    no-repeat;
+}
+[data-motion="register"] > .fold-heading {
+  padding-inline-end: 3.75rem;
+}
+[data-motion="press-rule"]::before,
+[data-motion="press-rule"]::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+  inset-block-start: 0;
+  height: 2px;
+  width: 50%;
+}
+[data-motion="press-rule"]::before {
+  inset-inline-start: 0;
+  background: var(--blue);
+  transform-origin: left;
+}
+[data-motion="press-rule"]::after {
+  inset-inline-end: 0;
+  background: var(--accent);
+  transform-origin: right;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-motion] {
+    --press-time: 570ms;
+    --ink-travel: 15px;
+    --ink-lift: 5px;
+    --paper-tilt: -1.1deg;
+  }
+  [data-motion="register"][data-motion-play]::before,
+  [data-motion="overprint"][data-motion-play] .blue-ink {
+    --ink-start-x: calc(-1 * var(--ink-travel));
+    --ink-start-y: var(--ink-lift);
+    animation: ks-register var(--press-time) var(--ease) backwards;
+  }
+  [data-motion="register"][data-motion-play]::after,
+  [data-motion="overprint"][data-motion-play] .red-ink {
+    --ink-start-x: var(--ink-travel);
+    --ink-start-y: calc(-1 * var(--ink-lift));
+    animation: ks-register var(--press-time) var(--ease) 50ms backwards;
+  }
+  [data-motion="press-rule"][data-motion-play]::before,
+  [data-motion="press-rule"][data-motion-play]::after {
+    animation: ks-join-rule var(--press-time) var(--ease) backwards;
+  }
+  [data-motion="press-rule"][data-motion-play]::after {
+    animation-delay: 40ms;
+  }
+  [data-motion="pull-proof"][data-motion-play] > img {
+    transform-origin: 25% 80%;
+    animation: ks-pull-proof var(--press-time) var(--ease) backwards;
+  }
+  .edition-print[data-turned] {
+    animation: paper-settle 400ms var(--ease) backwards;
+  }
+  @keyframes ks-register {
+    from {
+      translate: var(--ink-start-x) var(--ink-start-y);
+    }
+    to {
+      translate: 0 0;
+    }
+  }
+  @keyframes ks-join-rule {
+    from {
+      transform: scaleX(0.12);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes ks-pull-proof {
+    from {
+      translate: var(--ink-lift) var(--ink-travel);
+      rotate: var(--paper-tilt);
+    }
+    to {
+      translate: 0 0;
+      rotate: 0deg;
+    }
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) and (max-width: 42rem) {
+  [data-motion] {
+    --press-time: 360ms;
+    --ink-travel: 6px;
+    --ink-lift: 2px;
+    --paper-tilt: -0.45deg;
+  }
+  .edition-print[data-turned] {
+    animation-duration: 300ms;
+  }
+}
+@media print {
+  [data-motion="register"]::before,
+  [data-motion="register"]::after,
+  [data-motion="press-rule"]::before,
+  [data-motion="press-rule"]::after {
+    display: none;
+  }
+}
